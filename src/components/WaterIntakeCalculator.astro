@@ -77,7 +77,7 @@
         });
         $('water-weight-unit').textContent = units === 'imperial' ? '(lb)' : '(kg)';
         var w = parseFloat($('water-weight').value);
-        if (!isNaN(w)) $('water-weight').value = units === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462);
+        if (!isNaN(w)) $('water-weight').value = units === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462 * 10) / 10;
       });
     });
 

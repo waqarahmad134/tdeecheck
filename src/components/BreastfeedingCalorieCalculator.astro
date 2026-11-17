@@ -123,7 +123,7 @@
           }
         }
         var w = parseFloat($('brf-weight').value);
-        if (!isNaN(w)) $('brf-weight').value = units === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462);
+        if (!isNaN(w)) $('brf-weight').value = units === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462 * 10) / 10;
       });
     });
 

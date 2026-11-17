@@ -172,7 +172,7 @@ const sexBtn = (s: string) =>
       }
       var w = parseFloat($('weight').value);
       if (!isNaN(w)) {
-        $('weight').value = u === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462);
+        $('weight').value = u === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462 * 10) / 10;
       }
     }
 

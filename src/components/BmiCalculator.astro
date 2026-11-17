@@ -112,7 +112,7 @@
           }
         }
         var w = parseFloat($('bmi-weight').value);
-        if (!isNaN(w)) $('bmi-weight').value = units === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462);
+        if (!isNaN(w)) $('bmi-weight').value = units === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462 * 10) / 10;
       });
     });
 

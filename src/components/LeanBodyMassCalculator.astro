@@ -116,7 +116,7 @@
           }
         }
         var w = parseFloat($('lbm-weight').value);
-        if (!isNaN(w)) $('lbm-weight').value = units === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462);
+        if (!isNaN(w)) $('lbm-weight').value = units === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462 * 10) / 10;
       });
     });
     document.querySelectorAll('.lbm-sex-btn').forEach(function (b) {

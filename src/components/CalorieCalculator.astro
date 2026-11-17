@@ -132,7 +132,7 @@
           }
         }
         var w = parseFloat($('cal-weight').value);
-        if (!isNaN(w)) $('cal-weight').value = units === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462);
+        if (!isNaN(w)) $('cal-weight').value = units === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462 * 10) / 10;
       });
     });
     document.querySelectorAll('.cal-sex-btn').forEach(function (b) {
