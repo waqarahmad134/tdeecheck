@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Faq from '../../../components/Faq.astro';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Best TDEE Calculator: Which One to Trust and Why',
+    description: 'The best TDEE calculator names its formula, asks for honest activity, and lets you test the result in three weeks. Learn the five tests that separate a good calculator from a guess.',
+    url: 'https://tdeecheck.com/blog/best-tdee-calculator/',
+    image: 'https://tdeecheck.com/images/best-tdee-calculator-hero.webp',
+    author: { '@type': 'Person', name: 'Farah Akram', jobTitle: 'Dietitian' },
+    publisher: { '@type': 'Organization', name: 'TDEE Check', url: 'https://tdeecheck.com/' },
+    datePublished: '2026-12-01',
+    dateModified: '2026-12-01',
+  },
+];
+
+const faqs = [
+  {
+    q: 'What is the best TDEE calculator?',
+    a: 'The best one names its formula, usually Mifflin-St Jeor, asks for honest activity, offers a body fat option, and shows goal calories with macros. It asks for no email or sign-up, and its number can be tested against your real weight trend in two to three weeks. A calculator that hides its formula or asks for payment before showing a result fails the first test.',
+  },
+  {
+    q: 'Are free TDEE calculators accurate?',
+    a: 'A free calculator using Mifflin-St Jeor is as accurate as any paid one, because the formula is public and the maths is the same. Accuracy depends on your inputs, mainly activity level and body fat, not on price. Expect the first result to be within about 10 percent of your true maintenance, then correct it with three weeks of real weight data.',
+  },
+  {
+    q: 'Which TDEE formula is best?',
+    a: 'Mifflin-St Jeor is the best default for most people, and it is the formula most dietitians use. Katch-McArdle is better if you know your body fat percentage, because it uses lean mass instead of total weight. Harris-Benedict is older and tends to read high for many people today, so treat it as a comparison, not a first choice.',
+  },
+  {
+    q: 'Why do different TDEE calculators give different numbers?',
+    a: 'They use different formulas, different activity multipliers, and different defaults for the same activity words. One calculator may treat moderate as 1.55 and another as 1.6, and that alone moves a 2,000 kcal result by about 100 kcal. Pick one calculator, note its formula, and adjust that one number with real data instead of averaging five different tools.',
+  },
+  {
+    q: 'How do I know if my TDEE calculator result is right?',
+    a: 'Eat at the result for two to three weeks, weigh yourself several mornings a week, and compare the weekly average. If weight is steady, the number is right. If it falls about a pound a week, you are eating roughly 500 kcal below maintenance, so your true TDEE is about 500 above your intake. Adjust by 100 to 200 kcal at a time and test again.',
+  },
+];
+---
+
+<BaseLayout
+  title="Best TDEE Calculator: Which One to Trust and Why"
+  description="The best TDEE calculator names its formula, asks for honest activity, and lets you test the result in three weeks. Learn the five tests that separate a good calculator from a guess."
+  path="/blog/best-tdee-calculator/"
+  ogType="article"
+  ogImage="/images/best-tdee-calculator-hero.webp"
+  schemas={schemas}
+  crumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog/' },
+    { name: 'Best TDEE Calculator', path: '/blog/best-tdee-calculator/' },
+  ]}
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 pt-10">
+    <p class="text-sm font-bold text-brand-700 uppercase tracking-wide">Guide · Reviewed by Farah Akram, Dietitian</p>
+    <h1 class="mt-2 text-4xl font-extrabold tracking-tight text-ink-900">Best TDEE calculator: which one to trust and why</h1>
+    <p class="mt-5 text-lg text-ink-700 leading-relaxed">
+      Search for a TDEE calculator and you get dozens of tools that all look the same, yet they often give
+      different numbers for the same person. The difference is not the design. It is the formula underneath, the
+      activity multipliers, and whether the tool lets you check its answer against real life. This guide gives you
+      five simple tests to judge any calculator in a minute, shows how the main types compare, and works through a
+      real example so you can test the number you get. If you want the short answer first, use our
+      <a class="font-bold text-brand-700 underline" href="/">TDEE Calculator</a>. It passes all five tests below,
+      and the rest of this post explains why those tests matter.
+    </p>
+    <img
+      src="/images/best-tdee-calculator-hero.webp"
+      alt="Illustration of a person comparing three TDEE calculator results on a phone, with a notebook showing weight trend"
+      width="2048"
+      height="1152"
+      class="mt-8 w-full rounded-2xl border border-brand-100"
+      loading="eager"
+    />
+
+    <h2 class="mt-10 text-2xl font-extrabold text-ink-900">What best actually means</h2>
+    <p class="mt-3 text-ink-700 leading-relaxed">
+      Best does not mean the highest number, the prettiest tool, or the one with the most features. It means the
+      number you can trust enough to eat by, and then correct with evidence. Every TDEE calculator is an estimate,
+      because no formula can see your exact muscle mass, your daily steps, or how your body adapts. A good tool is
+      honest about that. It shows its working, it asks the right inputs, and it gives you a way to test the result
+      instead of asking you to believe it. Our guide to
+      <a class="font-bold text-brand-700 underline" href="/blog/how-accurate-are-tdee-calculators/">how accurate
+      TDEE calculators are</a> puts the usual error at about 10 percent, which is close enough to start and far
+      enough off that testing matters.
+    </p>
+
+    <h2 class="mt-8 text-2xl font-extrabold text-ink-900">The five tests</h2>
+    <ul class="mt-3 space-y-3 text-ink-700 leading-relaxed list-disc pl-6">
+      <li><strong>It names its formula.</strong> Look for Mifflin-St Jeor, Katch-McArdle, or Harris-Benedict stated on the page. Mifflin-St Jeor is the best default for most people. Katch-McArdle is better if you know your body fat, because it works from lean mass. A tool that hides its formula cannot be checked, so do not trust it.</li>
+      <li><strong>It asks for honest activity.</strong> The calculator should explain each activity level with examples, such as desk job plus three gym sessions, not just words like light or active. Most people overestimate here, and one level too high adds 200 to 300 kcal. If you are unsure, pick the level below the flattering one.</li>
+      <li><strong>It offers a body fat option.</strong> Weight alone cannot tell muscle from fat, so two people at the same weight can have very different maintenance calories. A good calculator lets you enter body fat and switches to Katch-McArdle when you do. Our <a class="font-bold text-brand-700 underline" href="/calculators/bmr-calculator/">BMR Calculator</a> shows the same idea: the base number changes when the inputs get more precise.</li>
+      <li><strong>It shows goal calories and macros, not just one number.</strong> Maintenance alone does not tell you what to eat to lose or gain weight. The tool should show mild loss, loss, gain, and the protein, carb, and fat split for each goal. Our <a class="font-bold text-brand-700 underline" href="/calculators/macro-calculator/">Macro Calculator</a> builds those splits from the same inputs.</li>
+      <li><strong>It asks for nothing in return.</strong> No email, no sign-up, no payment wall before the result. A calculator is a simple formula, and there is no reason to trade personal details for it. If a tool wants your email first, it is selling leads, not giving you a number.</li>
+    </ul>
+
+    <h2 class="mt-8 text-2xl font-extrabold text-ink-900">How the main types compare</h2>
+    <p class="mt-3 text-ink-700 leading-relaxed">
+      Most calculators fall into four types. None is wrong on its own, but they suit different people, and the
+      table below shows where each one helps and where it falls short.
+    </p>
+    <div class="mt-4 overflow-x-auto rounded-xl border border-brand-100 bg-white">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-brand-50 text-left">
+            <th class="px-4 py-3 font-extrabold text-ink-900">Calculator type</th>
+            <th class="px-4 py-3 font-extrabold text-ink-900">Best for</th>
+            <th class="px-4 py-3 font-extrabold text-ink-900">Watch out for</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-brand-50">
+          <tr><td class="px-4 py-3 font-semibold">Simple formula tool</td><td class="px-4 py-3">A fast, honest starting number</td><td class="px-4 py-3">No body fat option, vague activity levels</td></tr>
+          <tr><td class="px-4 py-3 font-semibold">Formula-transparent tool</td><td class="px-4 py-3">People who want to check the maths</td><td class="px-4 py-3">Still an estimate, needs a three-week test</td></tr>
+          <tr><td class="px-4 py-3 font-semibold">App with tracking</td><td class="px-4 py-3">People who log food daily</td><td class="px-4 py-3">Sign-up and data sharing, formula often hidden</td></tr>
+          <tr><td class="px-4 py-3 font-semibold">Wearable-based estimate</td><td class="px-4 py-3">People with months of activity data</td><td class="px-4 py-3">Watch errors, no goal or macro plan</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-ink-700 leading-relaxed">
+      For most people, the formula-transparent tool is the right start, with an app or a wearable as a second
+      opinion, not a replacement. If the two disagree by more than 300 kcal, trust the formula tool first, test it
+      for three weeks, and only then move toward the other number.
+    </p>
+
+    <h2 class="mt-8 text-2xl font-extrabold text-ink-900">A worked example</h2>
+    <p class="mt-3 text-ink-700 leading-relaxed">
+      Take the standard example used across this site: a woman of 32, 5 ft 6 in, 165 lb, training three to five
+      days a week, with a TDEE of 2,287 kcal from Mifflin-St Jeor. Her BMR is 1,475 kcal, and the activity
+      multiplier for her training level is 1.55. If she enters the same details in a calculator using
+      Harris-Benedict, the answer comes out about 100 kcal higher, and if she picks very active instead of
+      moderately active, it jumps by roughly 300 kcal. That is why two tools can disagree by 400 kcal on the same
+      person without either one being broken. The fix is not to average them. Pick the Mifflin-St Jeor result,
+      2,287 kcal, eat at it for three weeks, and let the scale settle the argument. Our
+      <a class="font-bold text-brand-700 underline" href="/blog/tdee-calculator-cutting/">cutting guide</a> uses
+      the same example to build a 1,787 kcal cutting target from it, and the
+      <a class="font-bold text-brand-700 underline" href="/calculators/calorie-deficit-calculator/">Calorie Deficit
+      Calculator</a> runs every deficit size against your own number at once.
+    </p>
+
+    <h2 class="mt-8 text-2xl font-extrabold text-ink-900">Red flags to walk away from</h2>
+    <ul class="mt-3 space-y-3 text-ink-700 leading-relaxed list-disc pl-6">
+      <li><strong>No formula named anywhere on the page.</strong> If you cannot see how the number was made, you cannot check it.</li>
+      <li><strong>A single magic number with no range.</strong> A real TDEE is a range with an error band, not a promise to the calorie. Tools that present it as exact are selling certainty they do not have.</li>
+      <li><strong>Extreme results with no safety floor.</strong> Any tool that hands out a target below about 1,200 kcal a day for women or 1,500 for men, or below your BMR, without a warning, is not safe to follow.</li>
+      <li><strong>Payment or email before the result.</strong> The formula is public. Paying for it buys nothing extra.</li>
+      <li><strong>Claims of medical precision.</strong> No online calculator can diagnose, prescribe, or replace a dietitian. If a tool talks like a clinic, close it.</li>
+    </ul>
+
+    <h2 class="mt-8 text-2xl font-extrabold text-ink-900">Test your number in three weeks</h2>
+    <p class="mt-3 text-ink-700 leading-relaxed">
+      A calculator gives you a starting point, and your own data gives you the answer. Eat at the result for two
+      to three weeks, weigh yourself several mornings a week, and judge the weekly average, never a single day. If
+      weight is steady, the number is right. If it falls about a pound a week, you are eating roughly 500 kcal
+      below maintenance, so your true TDEE is about 500 above your intake. If it rises, the reverse applies. Adjust
+      by 100 to 200 kcal at a time and test again. Two or three of these small corrections will pin down your
+      personal maintenance more accurately than any formula can, and that corrected number is the one to build your
+      cutting, bulking, or maintenance plan on.
+    </p>
+
+    <p class="mt-8 rounded-xl bg-brand-50 border border-brand-100 px-5 py-4 text-sm text-ink-700">
+      Reviewed by <strong>Farah Akram, Dietitian</strong>. Estimates only, not medical advice. See the
+      <a class="font-bold text-brand-700 underline" href="/medical-disclaimer/">medical disclaimer</a>.
+    </p>
+
+    <Faq faqs={faqs} title="Best TDEE calculator questions" />
+  </article>
+</BaseLayout>
