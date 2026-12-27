@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TdeeCalculator from '../../components/TdeeCalculator.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
 import Faq from '../../components/Faq.astro';
 
 const schemas = [
@@ -38,6 +39,17 @@ const faqs = [
     a: 'At a lean surplus of 250 kcal, about half a pound a week, 10 lb takes roughly five months once you allow for imperfect weeks. At 500 kcal a day it takes about half that time, but a larger share arrives as fat. Beginners gain fastest; experienced lifters should expect the slower end and judge progress by monthly photos, measurements and strength, not single weigh ins.',
   },
 ];
+const quickAnswer = {
+  question: 'How many calories do I need to gain weight?',
+  answer:
+    'Find your TDEE first, then eat 250 to 500 kcal per day above it. That surplus gives roughly 0.5 to 1 lb of gain per week, and the slower end usually means more muscle and less fat, especially with resistance training and enough protein.',
+  keyFacts: [
+    'Aim for about 1.6 to 2.2 g of protein per kg of body weight.',
+    'If the scale does not move for 2 to 3 weeks, add another 100 to 200 kcal.',
+    'Recalculate your TDEE after every 10 to 15 lb gained.',
+  ],
+};
+
 ---
 
 <BaseLayout
@@ -60,6 +72,9 @@ const faqs = [
           click shows you maintenance, two gaining targets, and the macros for each.
         </p>
         <p class="mt-3 text-sm font-semibold text-ink-500">Reviewed by Farah Akram, Dietitian. A lean gaining example is preset below.</p>
+      </div>
+      <div class="mt-6 max-w-4xl">
+        <QuickAnswer {...quickAnswer} />
       </div>
       <div class="mt-8 max-w-4xl">
         <TdeeCalculator prefix="gw" emphasis="gain" presetSex="male" presetAge={24} presetFt={6} presetIn={0} presetWeight={150} presetActivity="1.55" />

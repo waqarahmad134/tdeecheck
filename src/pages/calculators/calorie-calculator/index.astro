@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CalorieCalculator from '../../../components/CalorieCalculator.astro';
+import QuickAnswer from '../../../components/QuickAnswer.astro';
 import Faq from '../../../components/Faq.astro';
 
 const schemas = [
@@ -33,6 +34,17 @@ const faqs = [
     a: 'Because the inputs differ. Height, weight, age, sex, and activity all feed the formula. Two people of the same weight can differ by several hundred calories a day if one is taller, younger, or has a physical job.',
   },
 ];
+const quickAnswer = {
+  question: 'How many calories should I eat per day?',
+  answer:
+    'Start from your TDEE, the calories that maintain your weight. Eat at your TDEE to maintain, subtract 250 to 500 kcal per day to lose about 0.5 to 1 lb per week, or add 250 to 500 kcal to gain at a similar rate.',
+  keyFacts: [
+    'Most women should not go below about 1,200 kcal per day without supervision.',
+    'Most men should not go below about 1,500 kcal per day without supervision.',
+    'Recalculate after every 10 to 15 lb of weight change.',
+  ],
+};
+
 ---
 
 <BaseLayout
@@ -54,7 +66,10 @@ const faqs = [
         other goal shown beside it for comparison.
       </p>
     </div>
-    <div class="mt-8 max-w-4xl">
+    <div class="mt-6 max-w-4xl">
+        <QuickAnswer {...quickAnswer} />
+      </div>
+      <div class="mt-8 max-w-4xl">
       <CalorieCalculator />
     </div>
   </section>

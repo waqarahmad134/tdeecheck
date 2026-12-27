@@ -41,6 +41,9 @@
 - [Reverse Dieting Explained: Raising Calories After a Diet](https://tdeecheck.com/blog/reverse-dieting-explained/): Adding 50 to 150 kcal a week after a diet, what the scale does at first, how long it takes, and when to jump straight to maintenance.
 - [TDEE Calculator vs MyFitnessPal: Which Should You Use?](https://tdeecheck.com/blog/tdee-calculator-vs-myfitnesspal/): One tool sets your number and shows its math, the other logs your food. Why their figures differ and how to combine them in one workflow.
 
+- [Best TDEE Calculator: Which One to Trust and Why](https://tdeecheck.com/blog/best-tdee-calculator/): How to judge a TDEE calculator by its formula, inputs and honesty about error margins.
+- [TDEE Calculator for Cutting: Setting a Deficit That Preserves Muscle](https://tdeecheck.com/blog/tdee-calculator-cutting/): Deficit sizing, protein targets and adjustment rules for a cutting phase.
+
 ## About
 
 - [About TDEE Check](https://tdeecheck.com/about/): Who runs the site and how the calculators work.

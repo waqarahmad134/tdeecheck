@@ -84,6 +84,11 @@
 <script>
   (function () {
     var units = 'imperial';
+    // Canonical values: weight in kg, height in cm. Display fields are
+    // rendered from these on unit switch, never re-converted from a
+    // rounded display value (that drifted typed weights, e.g. 80 -> 77).
+    var canonicalWeightKg = NaN;
+    var canonicalHeightCm = NaN;
     var sex = 'male';
     function $(id) { return document.getElementById(id); }
     function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
@@ -107,6 +112,20 @@
       { label: 'Unlikely natural', range: '28 and above', test: function (v) { return v >= 28; } },
     ];
 
+
+    function syncCanonical() {
+      var w = parseFloat($('ffmi-weight').value);
+      canonicalWeightKg = isNaN(w) ? NaN : (units === 'imperial' ? w * 0.45359237 : w);
+      canonicalHeightCm = units === 'imperial'
+        ? ((parseFloat($('ffmi-ft').value) || 0) * 12 + (parseFloat($('ffmi-inch').value) || 0)) * 2.54
+        : parseFloat($('ffmi-cm').value);
+    }
+    syncCanonical();
+    $('ffmi-weight').addEventListener('input', syncCanonical);
+    $('ffmi-ft').addEventListener('input', syncCanonical);
+    $('ffmi-inch').addEventListener('input', syncCanonical);
+    $('ffmi-cm').addEventListener('input', syncCanonical);
+
     document.querySelectorAll('.ffmi-units-btn').forEach(function (b) {
       b.addEventListener('click', function () {
         var next = b.getAttribute('data-units');
@@ -120,14 +139,11 @@
         $('ffmi-height-imperial').classList.toggle('hidden', units !== 'imperial');
         $('ffmi-height-metric').classList.toggle('hidden', units !== 'metric');
         $('ffmi-weight-unit').textContent = units === 'imperial' ? '(lb)' : '(kg)';
-        if (units === 'metric') {
-          if ($('ffmi-ft').value !== '' || $('ffmi-inch').value !== '') {
-            $('ffmi-cm').value = Math.round(((parseFloat($('ffmi-ft').value) || 0) * 12 + (parseFloat($('ffmi-inch').value) || 0)) * 2.54);
-          }
-        } else {
-          var cmVal = parseFloat($('ffmi-cm').value);
-          if (!isNaN(cmVal)) {
-            var totalIn = cmVal / 2.54;
+        if (!isNaN(canonicalHeightCm) && canonicalHeightCm > 0) {
+          if (units === 'metric') {
+            $('ffmi-cm').value = Math.round(canonicalHeightCm * 10) / 10;
+          } else {
+            var totalIn = canonicalHeightCm / 2.54;
             var ftVal = Math.floor(totalIn / 12);
             var inVal = Math.round(totalIn - ftVal * 12);
             if (inVal === 12) { ftVal += 1; inVal = 0; }
@@ -135,8 +151,8 @@
             $('ffmi-inch').value = inVal;
           }
         }
-        var w = parseFloat($('ffmi-weight').value);
-        if (!isNaN(w)) $('ffmi-weight').value = units === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462 * 10) / 10;
+        var w = canonicalWeightKg;
+        if (!isNaN(w)) $('ffmi-weight').value = units === 'imperial' ? Math.round(w / 0.45359237) : Math.round(w * 10) / 10;
       });
     });
     document.querySelectorAll('.ffmi-sex-btn').forEach(function (b) {

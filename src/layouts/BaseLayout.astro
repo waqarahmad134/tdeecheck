@@ -157,5 +157,16 @@ const year = new Date().getFullYear();
         </div>
       </div>
     </footer>
+    <script>
+      // Browsers step a focused number input when the mouse wheel scrolls
+      // over it, silently changing a typed weight (80 kg became 77 kg).
+      // Blur instead so the page scrolls and the typed value stands.
+      document.addEventListener('wheel', function (e) {
+        var el = e.target;
+        if (el && el.tagName === 'INPUT' && el.type === 'number' && document.activeElement === el) {
+          el.blur();
+        }
+      }, { passive: true, capture: true });
+    </script>
   </body>
 </html>

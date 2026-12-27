@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import WaterIntakeCalculator from '../../../components/WaterIntakeCalculator.astro';
+import QuickAnswer from '../../../components/QuickAnswer.astro';
 import Faq from '../../../components/Faq.astro';
 
 const schemas = [
@@ -38,6 +39,17 @@ const faqs = [
     a: 'Yes, but it is uncommon. Drinking far more than your kidneys can clear, usually during endurance events combined with forced drinking, can dilute blood sodium, a condition called hyponatremia. For everyday life the risk is low. Spread your intake through the day, drink to thirst during long events, and treat this target as a guide, not a quota to force down.',
   },
 ];
+const quickAnswer = {
+  question: 'How much water should I drink per day?',
+  answer:
+    'A practical starting point is about 35 ml per kilogram of body weight per day, plus extra for exercise, heat and illness. For a 70 kg person that is about 2.45 liters before exercise is added.',
+  keyFacts: [
+    'Add roughly 350 ml for every 30 minutes of exercise.',
+    'Thirst and pale yellow urine are good day to day guides.',
+    'Food provides part of your daily water, not only drinks.',
+  ],
+};
+
 ---
 
 <BaseLayout
@@ -59,7 +71,10 @@ const faqs = [
         much you exercise, and get a daily drinking target in the units you actually think in.
       </p>
     </div>
-    <div class="mt-8 max-w-4xl">
+    <div class="mt-6 max-w-4xl">
+        <QuickAnswer {...quickAnswer} />
+      </div>
+      <div class="mt-8 max-w-4xl">
       <WaterIntakeCalculator />
     </div>
   </section>

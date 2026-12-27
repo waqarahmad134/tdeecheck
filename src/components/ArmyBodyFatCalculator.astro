@@ -95,6 +95,15 @@
       female: { '17-20': 30, '21-27': 32, '28-39': 34, '40+': 36 },
     };
     var fields = ['army-height', 'army-neck', 'army-waist', 'army-hip'];
+    var canonicalCm = {};
+    function syncCanonical() {
+      fields.forEach(function (id) {
+        var v = parseFloat($(id).value);
+        canonicalCm[id] = isNaN(v) ? NaN : (units === 'imperial' ? v * 2.54 : v);
+      });
+    }
+    syncCanonical();
+    fields.forEach(function (id) { $(id).addEventListener('input', syncCanonical); });
 
     document.querySelectorAll('.army-units-btn').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -110,8 +119,8 @@
           s.textContent = units === 'imperial' ? '(in)' : '(cm)';
         });
         fields.forEach(function (id) {
-          var v = parseFloat($(id).value);
-          if (!isNaN(v)) $(id).value = units === 'imperial' ? (v / 2.54).toFixed(1) : (v * 2.54).toFixed(1);
+          var v = canonicalCm[id];
+          if (!isNaN(v)) $(id).value = units === 'imperial' ? (v / 2.54).toFixed(1) : (Math.round(v * 10) / 10);
         });
       });
     });

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TdeeCalculator from '../../components/TdeeCalculator.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
 import Faq from '../../components/Faq.astro';
 
 const schemas = [
@@ -38,6 +39,17 @@ const faqs = [
     a: 'Because the room to cut is smaller. If your maintenance is 1,600 kcal, the standard 500 kcal deficit would put you at 1,100, below the 1,200 floor most women should not cross without supervision. Sedentary dieters usually do better with the mild 250 kcal deficit, more protein to protect muscle, and extra daily movement to widen the gap from the spending side instead of the eating side.',
   },
 ];
+const quickAnswer = {
+  question: 'What is my TDEE if I am sedentary?',
+  answer:
+    'Multiply your BMR by 1.2. That is the sedentary activity factor for a desk job with little or no exercise. For example, a BMR of 1,500 kcal gives a sedentary TDEE of about 1,800 kcal per day.',
+  keyFacts: [
+    'Sedentary usually means under about 5,000 steps a day.',
+    'Adding daily walks moves you toward the light factor of 1.375.',
+    'Pick the factor that matches your whole week, not your best day.',
+  ],
+};
+
 ---
 
 <BaseLayout
@@ -60,6 +72,9 @@ const faqs = [
           so the number it gives you is the honest one for a desk based life.
         </p>
         <p class="mt-3 text-sm font-semibold text-ink-500">Reviewed by Farah Akram, Dietitian. Activity is fixed on Sedentary below.</p>
+      </div>
+      <div class="mt-6 max-w-4xl">
+        <QuickAnswer {...quickAnswer} />
       </div>
       <div class="mt-8 max-w-4xl">
         <TdeeCalculator

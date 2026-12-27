@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CalorieDeficitCalculator from '../../../components/CalorieDeficitCalculator.astro';
+import QuickAnswer from '../../../components/QuickAnswer.astro';
 import Faq from '../../../components/Faq.astro';
 
 const schemas = [
@@ -42,6 +43,17 @@ const faqs = [
     a: 'Usually one of four things: portions creeping up, weekend eating wiping out weekday deficits, water retention hiding fat loss on the scale for a week or two, or a TDEE that has fallen as you have lost weight. Recalculate here every 10 to 15 lb, weigh under the same conditions, and judge the 3 week trend rather than any single morning.',
   },
 ];
+const quickAnswer = {
+  question: 'What is a safe calorie deficit?',
+  answer:
+    'A deficit of 250 to 500 kcal per day below your TDEE is the usual safe range, giving roughly 0.5 to 1 lb of loss per week. Larger deficits lose weight faster but cost more muscle, hunger and adherence.',
+  keyFacts: [
+    'A 500 kcal daily deficit is about 3,500 kcal per week, near 1 lb of fat.',
+    'Keep protein high during a deficit to protect muscle.',
+    'If loss stalls for 3 weeks, adjust by 100 to 200 kcal, not more.',
+  ],
+};
+
 ---
 
 <BaseLayout
@@ -64,7 +76,10 @@ const faqs = [
         goal weight.
       </p>
     </div>
-    <div class="mt-8 max-w-4xl">
+    <div class="mt-6 max-w-4xl">
+        <QuickAnswer {...quickAnswer} />
+      </div>
+      <div class="mt-8 max-w-4xl">
       <CalorieDeficitCalculator />
     </div>
   </section>

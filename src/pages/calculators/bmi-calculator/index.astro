@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BmiCalculator from '../../../components/BmiCalculator.astro';
+import QuickAnswer from '../../../components/QuickAnswer.astro';
 import Faq from '../../../components/Faq.astro';
 
 const schemas = [
@@ -33,6 +34,17 @@ const faqs = [
     a: 'The same way you lower weight safely: a modest calorie deficit of 250 to 500 kcal below your TDEE, high protein, regular activity, and patience. About 0.5 to 1 lb per week is a realistic, sustainable rate for most people.',
   },
 ];
+const quickAnswer = {
+  question: 'What is a healthy BMI?',
+  answer:
+    'For most adults a BMI between 18.5 and 24.9 is classed as the healthy range. BMI is your weight in kilograms divided by your height in meters squared. It is a screening number, not a diagnosis, because it cannot tell muscle from fat.',
+  keyFacts: [
+    'Underweight is below 18.5, overweight is 25 to 29.9, and the obesity range starts at 30.',
+    'Muscular people can score in the overweight band with low body fat.',
+    'This calculator is for adults, children use BMI percentiles instead.',
+  ],
+};
+
 ---
 
 <BaseLayout
@@ -54,7 +66,10 @@ const faqs = [
         and get the healthy weight range for your height.
       </p>
     </div>
-    <div class="mt-8 max-w-4xl">
+    <div class="mt-6 max-w-4xl">
+        <QuickAnswer {...quickAnswer} />
+      </div>
+      <div class="mt-8 max-w-4xl">
       <BmiCalculator />
     </div>
   </section>

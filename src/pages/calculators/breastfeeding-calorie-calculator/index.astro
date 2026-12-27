@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BreastfeedingCalorieCalculator from '../../../components/BreastfeedingCalorieCalculator.astro';
+import QuickAnswer from '../../../components/QuickAnswer.astro';
 import Faq from '../../../components/Faq.astro';
 
 const schemas = [
@@ -38,6 +39,17 @@ const faqs = [
     a: 'For as long as breastfeeding is a major part of your baby\'s diet. Once solids are well established and feeds drop, your true maintenance drifts back toward its pre-pregnancy level, and you can recheck your number with the main TDEE Calculator. Many women taper the allowance naturally because appetite falls as feeding reduces.',
   },
 ];
+const quickAnswer = {
+  question: 'How many extra calories do I need while breastfeeding?',
+  answer:
+    'Producing breast milk costs roughly 500 kcal per day in the first six months. Many mothers cover part of that from pregnancy fat stores, so eating about 330 to 400 kcal above maintenance is a common starting point.',
+  keyFacts: [
+    'Dropping calories too low can affect milk supply and energy.',
+    'Hydration needs rise while breastfeeding.',
+    'Follow your clinician or lactation consultant for personal advice.',
+  ],
+};
+
 ---
 
 <BaseLayout
@@ -60,7 +72,10 @@ const faqs = [
       </p>
       <p class="mt-3 text-sm font-semibold text-ink-500">Reviewed by Farah Akram, Dietitian. A general estimate, not medical advice for you or your baby.</p>
     </div>
-    <div class="mt-8 max-w-4xl">
+    <div class="mt-6 max-w-4xl">
+        <QuickAnswer {...quickAnswer} />
+      </div>
+      <div class="mt-8 max-w-4xl">
       <BreastfeedingCalorieCalculator />
     </div>
   </section>

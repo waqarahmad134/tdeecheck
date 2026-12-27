@@ -129,6 +129,11 @@ const sexBtn = (s: string) =>
   (function () {
     var units = presetUnits;
     var sex = presetSex;
+    // Canonical values: weight in kg, height in cm. Display fields are
+    // rendered from these on unit switch, never re-converted from a
+    // rounded display value (that drifted typed weights, e.g. 80 -> 77).
+    var canonicalWeightKg = NaN;
+    var canonicalHeightCm = NaN;
     var form = document.getElementById(p + '-form');
 
     function $(id) { return document.getElementById(p + '-' + id); }
@@ -143,6 +148,22 @@ const sexBtn = (s: string) =>
       el.addEventListener('input', function () { el.classList.remove('ring-2', 'ring-red-400'); });
     });
 
+
+    function syncCanonical() {
+      var w = parseFloat($('weight').value);
+      canonicalWeightKg = isNaN(w) ? NaN : (units === 'imperial' ? w * 0.45359237 : w);
+      canonicalHeightCm = units === 'imperial'
+        ? ((parseFloat($('ft').value) || 0) * 12 + (parseFloat($('inch').value) || 0)) * 2.54
+        : parseFloat($('cm').value);
+    }
+    syncCanonical();
+    ['weight', 'ft', 'inch', 'cm'].forEach(function (id) {
+      $(id).addEventListener('input', syncCanonical);
+    });
+    // A stale result must never sit under changed inputs (activity included).
+    form.addEventListener('input', function () { $('results').classList.add('hidden'); });
+    $('activity').addEventListener('change', function () { $('results').classList.add('hidden'); });
+
     function setUnits(u) {
       if (u === units) return;
       units = u;
@@ -155,14 +176,11 @@ const sexBtn = (s: string) =>
       $('height-imperial').classList.toggle('hidden', u !== 'imperial');
       $('height-metric').classList.toggle('hidden', u !== 'metric');
       $('weight-unit').textContent = u === 'imperial' ? '(lb)' : '(kg)';
-      if (u === 'metric') {
-        if ($('ft').value !== '' || $('inch').value !== '') {
-          $('cm').value = Math.round(((parseFloat($('ft').value) || 0) * 12 + (parseFloat($('inch').value) || 0)) * 2.54);
-        }
-      } else {
-        var cmVal = parseFloat($('cm').value);
-        if (!isNaN(cmVal)) {
-          var totalIn = cmVal / 2.54;
+      if (!isNaN(canonicalHeightCm) && canonicalHeightCm > 0) {
+        if (u === 'metric') {
+          $('cm').value = Math.round(canonicalHeightCm * 10) / 10;
+        } else {
+          var totalIn = canonicalHeightCm / 2.54;
           var ftVal = Math.floor(totalIn / 12);
           var inVal = Math.round(totalIn - ftVal * 12);
           if (inVal === 12) { ftVal += 1; inVal = 0; }
@@ -170,9 +188,8 @@ const sexBtn = (s: string) =>
           $('inch').value = inVal;
         }
       }
-      var w = parseFloat($('weight').value);
-      if (!isNaN(w)) {
-        $('weight').value = u === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462 * 10) / 10;
+      if (!isNaN(canonicalWeightKg)) {
+        $('weight').value = u === 'imperial' ? Math.round(canonicalWeightKg / 0.45359237) : Math.round(canonicalWeightKg * 10) / 10;
       }
     }
 

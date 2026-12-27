@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ArmyBodyFatCalculator from '../../../components/ArmyBodyFatCalculator.astro';
+import QuickAnswer from '../../../components/QuickAnswer.astro';
 import Faq from '../../../components/Faq.astro';
 
 const schemas = [
@@ -38,6 +39,17 @@ const faqs = [
     a: 'The formulas use the neck as a rough marker of lean frame size. Two people with the same waist but different neck sizes get different results, and the one with the thicker neck scores leaner, on the logic that a thick neck usually reflects muscle rather than fat. It is also why neck training and posture can noticeably change a tape test result.',
   },
 ];
+const quickAnswer = {
+  question: 'How does the Army body fat test work?',
+  answer:
+    'The US Army tape test estimates body fat from height, neck and waist circumference for men, plus hip circumference for women. The result is compared with age based maximums, for example 20 percent for men aged 17 to 20 and 30 percent for women the same age.',
+  keyFacts: [
+    'Measurements are taken with a tape, snug but not compressing the skin.',
+    'It is a screening method and can misread very muscular soldiers.',
+    'This calculator mirrors the published Army circumference method.',
+  ],
+};
+
 ---
 
 <BaseLayout
@@ -60,7 +72,10 @@ const faqs = [
         group.
       </p>
     </div>
-    <div class="mt-8 max-w-4xl">
+    <div class="mt-6 max-w-4xl">
+        <QuickAnswer {...quickAnswer} />
+      </div>
+      <div class="mt-8 max-w-4xl">
       <ArmyBodyFatCalculator />
     </div>
   </section>

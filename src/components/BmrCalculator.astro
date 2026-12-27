@@ -78,6 +78,11 @@
 <script>
   (function () {
     var units = 'imperial';
+    // Canonical values: weight in kg, height in cm. Display fields are
+    // rendered from these on unit switch, never re-converted from a
+    // rounded display value (that drifted typed weights, e.g. 80 -> 77).
+    var canonicalWeightKg = NaN;
+    var canonicalHeightCm = NaN;
     var sex = 'female';
     function $(id) { return document.getElementById(id); }
     function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
@@ -90,6 +95,20 @@
     document.querySelectorAll('#bmr-form input').forEach(function (el) {
       el.addEventListener('input', function () { el.classList.remove('ring-2', 'ring-red-400'); });
     });
+
+
+    function syncCanonical() {
+      var w = parseFloat($('bmr-weight').value);
+      canonicalWeightKg = isNaN(w) ? NaN : (units === 'imperial' ? w * 0.45359237 : w);
+      canonicalHeightCm = units === 'imperial'
+        ? ((parseFloat($('bmr-ft').value) || 0) * 12 + (parseFloat($('bmr-inch').value) || 0)) * 2.54
+        : parseFloat($('bmr-cm').value);
+    }
+    syncCanonical();
+    $('bmr-weight').addEventListener('input', syncCanonical);
+    $('bmr-ft').addEventListener('input', syncCanonical);
+    $('bmr-inch').addEventListener('input', syncCanonical);
+    $('bmr-cm').addEventListener('input', syncCanonical);
 
     document.querySelectorAll('.bmr-units-btn').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -104,14 +123,11 @@
         $('bmr-height-imperial').classList.toggle('hidden', units !== 'imperial');
         $('bmr-height-metric').classList.toggle('hidden', units !== 'metric');
         $('bmr-weight-unit').textContent = units === 'imperial' ? '(lb)' : '(kg)';
-        if (units === 'metric') {
-          if ($('bmr-ft').value !== '' || $('bmr-inch').value !== '') {
-            $('bmr-cm').value = Math.round(((parseFloat($('bmr-ft').value) || 0) * 12 + (parseFloat($('bmr-inch').value) || 0)) * 2.54);
-          }
-        } else {
-          var cmVal = parseFloat($('bmr-cm').value);
-          if (!isNaN(cmVal)) {
-            var totalIn = cmVal / 2.54;
+        if (!isNaN(canonicalHeightCm) && canonicalHeightCm > 0) {
+          if (units === 'metric') {
+            $('bmr-cm').value = Math.round(canonicalHeightCm * 10) / 10;
+          } else {
+            var totalIn = canonicalHeightCm / 2.54;
             var ftVal = Math.floor(totalIn / 12);
             var inVal = Math.round(totalIn - ftVal * 12);
             if (inVal === 12) { ftVal += 1; inVal = 0; }
@@ -119,8 +135,8 @@
             $('bmr-inch').value = inVal;
           }
         }
-        var w = parseFloat($('bmr-weight').value);
-        if (!isNaN(w)) $('bmr-weight').value = units === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462 * 10) / 10;
+        var w = canonicalWeightKg;
+        if (!isNaN(w)) $('bmr-weight').value = units === 'imperial' ? Math.round(w / 0.45359237) : Math.round(w * 10) / 10;
       });
     });
     document.querySelectorAll('.bmr-sex-btn').forEach(function (b) {

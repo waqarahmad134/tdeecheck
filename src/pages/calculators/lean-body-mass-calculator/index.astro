@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LeanBodyMassCalculator from '../../../components/LeanBodyMassCalculator.astro';
+import QuickAnswer from '../../../components/QuickAnswer.astro';
 import Faq from '../../../components/Faq.astro';
 
 const schemas = [
@@ -38,6 +39,17 @@ const faqs = [
     a: 'Mostly, yes. A moderate deficit, high protein, and continued resistance training protect lean mass well. Very fast diets, very low protein, and dropping training volume are the usual reasons people lose muscle along with fat. Track your lean body mass every month or so during a diet: if it is falling while your weight falls, slow the diet down.',
   },
 ];
+const quickAnswer = {
+  question: 'What is lean body mass?',
+  answer:
+    'Lean body mass is everything in your body that is not fat: muscle, bone, organs and water. It equals your total weight minus your fat mass, and it is the number the Katch-McArdle formula uses to estimate BMR.',
+  keyFacts: [
+    'If you know your body fat percentage, lean mass is weight x (1 minus body fat fraction).',
+    'Two people at the same weight can have very different lean mass.',
+    'More lean mass raises your BMR and your maintenance calories.',
+  ],
+};
+
 ---
 
 <BaseLayout
@@ -59,7 +71,10 @@ const faqs = [
         lean body mass, with the Boer and James formulas, or directly from your body fat percentage if you know it.
       </p>
     </div>
-    <div class="mt-8 max-w-4xl">
+    <div class="mt-6 max-w-4xl">
+        <QuickAnswer {...quickAnswer} />
+      </div>
+      <div class="mt-8 max-w-4xl">
       <LeanBodyMassCalculator />
     </div>
   </section>

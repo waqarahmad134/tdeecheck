@@ -90,6 +90,11 @@
 <script>
   (function () {
     var units = 'imperial';
+    // Canonical values: weight in kg, height in cm. Display fields are
+    // rendered from these on unit switch, never re-converted from a
+    // rounded display value (that drifted typed weights, e.g. 80 -> 77).
+    var canonicalWeightKg = NaN;
+    var canonicalHeightCm = NaN;
     var sex = 'female';
     function $(id) { return document.getElementById(id); }
     function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
@@ -102,6 +107,20 @@
     document.querySelectorAll('#cal-form input').forEach(function (el) {
       el.addEventListener('input', function () { el.classList.remove('ring-2', 'ring-red-400'); });
     });
+
+
+    function syncCanonical() {
+      var w = parseFloat($('cal-weight').value);
+      canonicalWeightKg = isNaN(w) ? NaN : (units === 'imperial' ? w * 0.45359237 : w);
+      canonicalHeightCm = units === 'imperial'
+        ? ((parseFloat($('cal-ft').value) || 0) * 12 + (parseFloat($('cal-inch').value) || 0)) * 2.54
+        : parseFloat($('cal-cm').value);
+    }
+    syncCanonical();
+    $('cal-weight').addEventListener('input', syncCanonical);
+    $('cal-ft').addEventListener('input', syncCanonical);
+    $('cal-inch').addEventListener('input', syncCanonical);
+    $('cal-cm').addEventListener('input', syncCanonical);
 
     document.querySelectorAll('.cal-units-btn').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -116,14 +135,11 @@
         $('cal-height-imperial').classList.toggle('hidden', units !== 'imperial');
         $('cal-height-metric').classList.toggle('hidden', units !== 'metric');
         $('cal-weight-unit').textContent = units === 'imperial' ? '(lb)' : '(kg)';
-        if (units === 'metric') {
-          if ($('cal-ft').value !== '' || $('cal-inch').value !== '') {
-            $('cal-cm').value = Math.round(((parseFloat($('cal-ft').value) || 0) * 12 + (parseFloat($('cal-inch').value) || 0)) * 2.54);
-          }
-        } else {
-          var cmVal = parseFloat($('cal-cm').value);
-          if (!isNaN(cmVal)) {
-            var totalIn = cmVal / 2.54;
+        if (!isNaN(canonicalHeightCm) && canonicalHeightCm > 0) {
+          if (units === 'metric') {
+            $('cal-cm').value = Math.round(canonicalHeightCm * 10) / 10;
+          } else {
+            var totalIn = canonicalHeightCm / 2.54;
             var ftVal = Math.floor(totalIn / 12);
             var inVal = Math.round(totalIn - ftVal * 12);
             if (inVal === 12) { ftVal += 1; inVal = 0; }
@@ -131,8 +147,8 @@
             $('cal-inch').value = inVal;
           }
         }
-        var w = parseFloat($('cal-weight').value);
-        if (!isNaN(w)) $('cal-weight').value = units === 'imperial' ? Math.round(w * 2.20462) : Math.round(w / 2.20462 * 10) / 10;
+        var w = canonicalWeightKg;
+        if (!isNaN(w)) $('cal-weight').value = units === 'imperial' ? Math.round(w / 0.45359237) : Math.round(w * 10) / 10;
       });
     });
     document.querySelectorAll('.cal-sex-btn').forEach(function (b) {

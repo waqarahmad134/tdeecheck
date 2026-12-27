@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import FfmiCalculator from '../../../components/FfmiCalculator.astro';
+import QuickAnswer from '../../../components/QuickAnswer.astro';
 import Faq from '../../../components/Faq.astro';
 
 const schemas = [
@@ -38,6 +39,17 @@ const faqs = [
     a: 'Only two levers exist: add lean mass or lose fat while keeping it. Progressive resistance training two to four times a week, protein around 1.6 to 2.2 g per kg of body weight, and either a small calorie surplus to build or a modest deficit to cut, chosen with the TDEE Calculator, are the whole recipe. Expect a few tenths of a point per year once you are past the beginner stage.',
   },
 ];
+const quickAnswer = {
+  question: 'What is a good FFMI?',
+  answer:
+    'FFMI, fat-free mass index, adjusts lean mass for height. For men, around 18 to 20 is average, 21 to 23 is clearly muscular, and above 25 is rare without performance enhancing drugs. For women the same bands sit roughly 3 points lower.',
+  keyFacts: [
+    'FFMI equals lean mass in kg divided by height in meters squared.',
+    'It needs an honest body fat estimate to mean anything.',
+    'Compare FFMI over time, not against other people.',
+  ],
+};
+
 ---
 
 <BaseLayout
@@ -59,7 +71,10 @@ const faqs = [
         Free Mass Index, raw and height normalized, scored against the classic natural scale.
       </p>
     </div>
-    <div class="mt-8 max-w-4xl">
+    <div class="mt-6 max-w-4xl">
+        <QuickAnswer {...quickAnswer} />
+      </div>
+      <div class="mt-8 max-w-4xl">
       <FfmiCalculator />
     </div>
   </section>

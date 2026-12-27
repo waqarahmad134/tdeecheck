@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import MacroCalculator from '../../../components/MacroCalculator.astro';
+import QuickAnswer from '../../../components/QuickAnswer.astro';
 import Faq from '../../../components/Faq.astro';
 
 const schemas = [
@@ -33,6 +34,17 @@ const faqs = [
     a: 'Keto helps some people control appetite, which makes the deficit easier. But studies that match calories and protein find similar fat loss between keto and other diets. The best split is the one you can follow for months.',
   },
 ];
+const quickAnswer = {
+  question: 'How do I calculate my macros?',
+  answer:
+    'Set your daily calories first, then split them. A common starting split is 30 percent protein, 40 percent carbs and 30 percent fat. Protein and carbs carry 4 kcal per gram, fat carries 9 kcal per gram, so divide each calorie share by those numbers to get grams.',
+  keyFacts: [
+    'For fat loss, a higher protein share helps protect muscle.',
+    'Protein needs scale with body weight, roughly 1.6 to 2.2 g per kg for active people.',
+    'The best split is the one you can stick to at your calorie target.',
+  ],
+};
+
 ---
 
 <BaseLayout
@@ -54,7 +66,10 @@ const faqs = [
         get your protein, carb, and fat targets in grams.
       </p>
     </div>
-    <div class="mt-8 max-w-4xl">
+    <div class="mt-6 max-w-4xl">
+        <QuickAnswer {...quickAnswer} />
+      </div>
+      <div class="mt-8 max-w-4xl">
       <MacroCalculator />
     </div>
   </section>

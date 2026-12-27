@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PregnancyCalorieCalculator from '../../../components/PregnancyCalorieCalculator.astro';
+import QuickAnswer from '../../../components/QuickAnswer.astro';
 import Faq from '../../../components/Faq.astro';
 
 const schemas = [
@@ -38,6 +39,17 @@ const faqs = [
     a: 'That is extremely common, and the first trimester needs no extra calories, so small frequent meals, plain carbohydrate foods, and fluids between meals are a reasonable focus. Most women make up ground naturally in the second trimester. Persistent vomiting, inability to keep fluids down, or losing weight needs a prompt conversation with your care team.',
   },
 ];
+const quickAnswer = {
+  question: 'How many extra calories do I need in pregnancy?',
+  answer:
+    'Most guidelines add no extra calories in the first trimester, about 340 kcal per day in the second, and about 450 kcal per day in the third, on top of your pre-pregnancy maintenance needs. Your clinician may adjust this for your weight gain pattern.',
+  keyFacts: [
+    'Eating for two does not mean double portions.',
+    'Protein, folate and iron matter more than extra calories alone.',
+    'Always follow your own clinician over a calculator.',
+  ],
+};
+
 ---
 
 <BaseLayout
@@ -60,7 +72,10 @@ const faqs = [
       </p>
       <p class="mt-3 text-sm font-semibold text-ink-500">Reviewed by Farah Akram, Dietitian. An estimate to discuss with your doctor or midwife, not a prescription.</p>
     </div>
-    <div class="mt-8 max-w-4xl">
+    <div class="mt-6 max-w-4xl">
+        <QuickAnswer {...quickAnswer} />
+      </div>
+      <div class="mt-8 max-w-4xl">
       <PregnancyCalorieCalculator />
     </div>
   </section>
